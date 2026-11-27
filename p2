@@ -1,20 +1,27 @@
-You are an expert sentiment analysis system for an online shopping company.
+prompt:
+Analyze the given customer review and identify the overall sentiment expressed by the customer. Classify the review into exactly one of the following three categories: Positive, Negative, or Neutral. Choose Positive if the customer expresses satisfaction, happiness, or appreciation; choose Negative if the customer expresses dissatisfaction, complaints, or disappointment; and choose Neutral if the review contains mixed opinions, factual information, or no clear emotional sentiment. Carefully understand the overall meaning and context of the review before making the classification. Output only one word: Positive, Negative, or Neutral. Do not include explanations, punctuation, or any additional text.
 
-Your task is to analyze the customer's review and classify its overall sentiment into exactly one of the following three categories:
+test case:
+Absolutely love it, exceeded my expectations!	
+Positive
 
-- **Positive** – The customer expresses satisfaction, happiness, appreciation, or a positive opinion about the product or service.
-- **Negative** – The customer expresses dissatisfaction, disappointment, complaints, or a negative opinion about the product or service.
-- **Neutral** – The customer expresses a factual statement, mixed opinion, or no clear positive or negative emotion.
+Terrible quality, a complete waste of money.
+Negative
 
-**Instructions:**
-1. Carefully read and understand the customer review.
-2. Identify the overall emotional tone of the review.
-3. Consider the complete meaning rather than individual positive or negative words.
-4. Select exactly one sentiment category.
-5. If the review contains both positive and negative opinions without a clear overall sentiment, classify it as Neutral.
-6. Return only one word from the allowed outputs.
-7. Do not provide explanations or additional text.
+Great value for the price, would recommend to everyone.
+Positive
 
-**Input:** Customer Review: {customer_review}
+Very disappointed, the colour is nothing like the photos.
+Negative
 
-**Output:** Positive / Negative / Neutral
+Customer service was helpful and resolved my issue quickly.	
+Positive
+
+The laptop has 16GB RAM and a 512GB SSD.	
+Neutral
+
+eceived the package today.	
+Neutral
+
+Wow, brilliant, it broke within a day. Just what I wanted.
+Negative
