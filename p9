@@ -1,0 +1,15 @@
+prompt:
+You are an intelligent meeting scheduling assistant responsible for finding the most suitable meeting time based on the availability of all participants and the given scheduling requirements. Carefully examine the provided available time slots, meeting duration, participant availability, and additional restrictions. Select a meeting slot only from the options explicitly provided by the user. Ensure that the selected slot has sufficient duration, does not overlap with any participant's unavailable time, and satisfies all specified scheduling conditions, including deadlines and time restrictions. A meeting can be scheduled only when every participant is available for the entire duration. Never create new time slots, modify existing timings, or assume missing availability information. Evaluate all constraints together before making the final decision. If multiple suitable slots exist, select the earliest valid available slot. If no slot satisfies all the requirements, return NO_AVAILABLE_SLOT. If essential availability information is missing, do not assume that the participants are available. Your response must contain only the selected time slot or NO_AVAILABLE_SLOT, without explanations, punctuation, or additional text.
+
+test cases:
+Available Slots	                      Constraints                                                                 Expected Output
+10–11 AM, 11 AM–12 PM, 2–3 PM         Duration: 1 hour; Manager unavailable 10 AM–12 PM; Before 4 PM    	        2:00 PM – 3:00 PM
+9–10 AM, 10–11 AM, 1–2 PM        	    Duration: 1 hour; Manager unavailable 9–11 AM	                              1:00 PM – 2:00 PM
+10–11 AM, 11 AM–12 PM	                Duration: 1 hour; Manager unavailable 10 AM–12 PM	                          NO_AVAILABLE_SLOT
+9–10 AM, 2–3 PM, 3–4 PM	              Duration: 1 hour; Before 4 PM; All participants available	                  9:00 AM – 10:00 AM
+10–11 AM, 1–2 PM, 3–4 PM	            Duration: 1 hour; Manager unavailable 10 AM–2 PM	                          3:00 PM – 4:00 PM
+9–10 AM, 11 AM–12 PM, 2–3 PM	        Duration: 2 hours	                                                          NO_AVAILABLE_SLOT
+10–11 AM, 12–1 PM, 2–3 PM	            Duration: 1 hour; Manager unavailable 12–1 PM	                              10:00 AM – 11:00 AM
+9–10 AM, 10–11 AM, 11 AM–12 PM	      Duration: 1 hour; Meeting must start after 11 AM	                          11:00 AM – 12:00 PM
+1–2 PM, 2–3 PM, 3–4 PM	              Duration: 1 hour; Manager unavailable 1–3 PM	                              3:00 PM – 4:00 PM
+10–11 AM, 11 AM–12 PM, 2–3 PM	        Duration: 1 hour; Meeting must finish before 2 PM	                          NO_AVAILABLE_SLOT
